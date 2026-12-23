@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatou Fall, développeuse web junior</title>
+<meta name="description" content="Portfolio de Fatou Fall, développeuse web junior à Dakar&nbsp;: projets, compétences, parcours et CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nuit: #1F2A3C;
+    --nuit-doux: #45526A;
+    --pierre: #EEF1F4;
+    --blanc: #FAFBFC;
+    --orange: #D9580A;
+    --orange-pale: #FBE6D8;
+    --trait: #D6DCE4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family: 'Figtree', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: var(--nuit); background: var(--pierre); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; line-height: 1.05; }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(238,241,244,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--trait); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .marque { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; text-decoration: none; }
+  .marque span { color: var(--orange); }
+  nav ul { list-style: none; display: flex; gap: 28px; font-weight: 500; font-size: 15px; }
+  nav ul a { text-decoration: none; color: var(--nuit-doux); }
+  nav ul a:hover { color: var(--nuit); }
+
+  .icones { display: flex; gap: 6px; margin-left: 24px; }
+  .icones a { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; color: var(--nuit); }
+  .icones a:hover { background: var(--nuit); color: var(--blanc); }
+  .icones svg { width: 20px; height: 20px; }
+  nav .wrap > ul { margin-left: auto; }
+  .profils { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 22px; }
+  .profils a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--nuit); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .profils a:hover { color: var(--orange); }
+  .profils svg { width: 20px; height: 20px; }
+  /* Accueil */
+  .accueil { padding: 72px 0 88px; }
+  .accueil .wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px; align-items: end; }
+  .lieu { font-weight: 600; color: var(--orange); margin-bottom: 18px; }
+  .accueil h1 { font-size: clamp(64px, 11vw, 148px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.9; }
+  .metier { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); font-weight: 500; margin-top: 22px; color: var(--nuit-doux); }
+  .intro { max-width: 34em; margin-top: 22px; font-size: 18px; color: var(--nuit-doux); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid var(--nuit); transition: background .2s, color .2s; }
+  .btn-plein { background: var(--nuit); color: var(--blanc); }
+  .btn-plein:hover { background: var(--orange); border-color: var(--orange); }
+  .btn-vide:hover { background: var(--nuit); color: var(--blanc); }
+  .btn svg { width: 18px; height: 18px; }
+  .arche { width: 100%; aspect-ratio: 4 / 5; border-radius: 999px 999px 24px 24px; overflow: hidden; background: var(--orange); padding: 10px; }
+  .arche img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 16px 16px; display: block; }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .titre-section { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .titre-section h2 { font-size: clamp(40px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; }
+  .titre-section p { color: var(--nuit-doux); max-width: 30em; }
+  .clair { background: var(--blanc); }
+
+  /* Projets */
+  .projets { list-style: none; border-top: 2px solid var(--nuit); }
+  .projet { display: grid; grid-template-columns: 1fr 1.25fr 150px; gap: 32px; padding: 34px 0; border-bottom: 1px solid var(--trait); align-items: start; }
+  .projet h3 { font-size: 28px; font-weight: 700; letter-spacing: -0.015em; }
+  .projet .contexte { color: var(--orange); font-weight: 600; font-size: 15px; margin-top: 8px; }
+  .projet p.desc { color: var(--nuit-doux); }
+  .techs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; list-style: none; }
+  .techs li { font-size: 13.5px; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: var(--pierre); border: 1px solid var(--trait); }
+  .clair .techs li { background: var(--pierre); }
+  .lien-code { justify-self: end; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; text-decoration: none; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--nuit); }
+  .lien-code:hover { background: var(--nuit); color: var(--blanc); }
+  .lien-code svg { width: 18px; height: 18px; }
+  .sans-lien { justify-self: end; font-size: 14px; color: var(--nuit-doux); white-space: nowrap; padding-top: 10px; }
+  .projet.vedette h3 { font-size: 34px; }
+
+  .liens-depots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; list-style: none; }
+  .liens-depots a { display: inline-flex; font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--nuit); text-decoration: none; }
+  .liens-depots a:hover { background: var(--nuit); color: var(--blanc); }
+  /* Compétences */
+  .competences { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--nuit); }
+  .competences div { padding: 26px 24px 26px 0; }
+  .competences div + div { padding-left: 24px; border-left: 1px solid var(--trait); }
+  .competences h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .competences ul { list-style: none; color: var(--nuit-doux); display: flex; flex-direction: column; gap: 4px; }
+
+  /* Parcours */
+  .parcours { list-style: none; border-top: 2px solid var(--nuit); }
+  .parcours li { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--trait); }
+  .parcours b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; }
+  .parcours span { color: var(--nuit-doux); align-self: center; }
+  .langues { margin-top: 32px; color: var(--nuit-doux); }
+  .langues b { color: var(--nuit); }
+
+  /* Contact */
+  .contact { background: var(--nuit); color: var(--blanc); padding: 96px 0 72px; }
+  .contact h2 { font-size: clamp(40px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; }
+  .contact p { color: #C3CBD8; margin-top: 14px; max-width: 32em; }
+  .mail { display: inline-block; margin-top: 36px; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 5vw, 52px); font-weight: 700; color: var(--blanc); text-decoration-color: var(--orange); text-decoration-thickness: 4px; text-underline-offset: 10px; word-break: break-word; }
+  .mail:hover { color: #FFB27A; }
+  .reseaux { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+  .reseaux a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; border: 2px solid #46546D; text-decoration: none; font-weight: 600; }
+  .reseaux a:hover { border-color: var(--orange); }
+  .reseaux svg { width: 20px; height: 20px; }
+  footer { background: var(--nuit); color: #8E9AAE; font-size: 14px; padding: 24px 0 36px; border-top: 1px solid #33405A; }
+
+  @media (max-width: 860px) {
+    .lien-code, .sans-lien { justify-self: start; }
+    nav ul { display: none; }
+    .accueil { padding: 40px 0 64px; }
+    .accueil .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .arche { max-width: 190px; order: -1; }
+    .projet { grid-template-columns: 1fr; gap: 14px; }
+    .competences { grid-template-columns: 1fr 1fr; }
+    .competences div:nth-child(3) { padding-left: 0; border-left: none; }
+    .competences div:nth-child(n+3) { border-top: 1px solid var(--trait); }
+    .parcours li { grid-template-columns: 1fr; gap: 4px; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .competences { grid-template-columns: 1fr; }
+    .competences div, .competences div + div { padding-left: 0; border-left: none; }
+    .competences div + div { border-top: 1px solid var(--trait); }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="marque" href="#accueil">Fatou Fall<span>.</span></a>
+    <ul>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="icones">
+      <a href="https://github.com/fatoufall737" target="_blank" rel="noopener" aria-label="Mon GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/fatou-fall-b60616310" target="_blank" rel="noopener" aria-label="Mon LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    </div>
+  </div>
+</nav>
+
+<header class="accueil" id="accueil">
+  <div class="wrap">
+    <div>
+      <p class="lieu">Keur Massar, Dakar</p>
+      <h1>Fatou<br>Fall</h1>
+      <p class="metier">Développeuse web junior</p>
+      <p class="intro">Diplômée d'une licence en développement d'applications web et mobile, je me forme à l'intelligence artificielle et au cloud à la Sonatel Academy. Je crée des API REST, des pages web et des services cloud, et je cherche un stage, une alternance ou un premier emploi.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="#projets">Voir mes projets</a>
+        <a class="btn btn-vide" href="CV_Fatou_Fall.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Télécharger mon CV
+        </a>
+      </div>
+      <div class="profils">
+        <a href="https://github.com/fatoufall737" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Mon GitHub</a>
+        <a href="https://www.linkedin.com/in/fatou-fall-b60616310" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>Mon LinkedIn</a>
+      </div>
+    </div>
+    <div class="arche">
+      <img src="photo.jpg" alt="Portrait de Fatou Fall" width="600" height="600">
+    </div>
+  </div>
+</header>
+
+<section id="projets" class="clair">
+  <div class="wrap">
+    <div class="titre-section">
+      <h2>Projets</h2>
+      <p>Des applications web, des API, des projets de données et d'intelligence artificielle, avec leur code sur GitHub.</p>
+    </div>
+    <ul class="projets">
+      <li class="projet vedette">
+        <div>
+          <h3>API de gestion d'un atelier de couture</h3>
+          <p class="contexte">Projet final, module FastAPI</p>
+        </div>
+        <div>
+          <p class="desc">API REST pour un tailleur à Dakar&nbsp;: clients, mesures, commandes, paiements, livraisons et statistiques. Authentification JWT, gestion des rôles, mots de passe hachés avec Argon2, 96 tests automatiques.</p>
+          <ul class="techs"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>Docker</li><li>pytest</li></ul>
+        </div>
+        <a class="lien-code" href="https://github.com/fatoufall737/api-atelier-couture" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Voir le code
+        </a>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Gestion d'une bibliothèque</h3>
+          <p class="contexte">Projet de licence</p>
+        </div>
+        <div>
+          <p class="desc">Application web de gestion du catalogue des livres. Le lecteur cherche un livre par son titre ou par le nom de l'auteur, et le trouve sans parcourir les rayons à la main.</p>
+          <ul class="techs"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MySQL</li></ul>
+        </div>
+        <p class="sans-lien">Code non publié</p>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Jaay</h3>
+          <p class="contexte">Vitrine en ligne pour les vendeuses du marché Tilène</p>
+        </div>
+        <div>
+          <p class="desc">Une photo et un vocal suffisent pour mettre un produit en vente. Vitrine web sans serveur, en HTTPS, pour moins de 0,01 $ par mois&nbsp;; pages de dépôt et de validation pour les vendeuses&nbsp;; reconnaissance du rayon par la photo.</p>
+          <ul class="techs"><li>AWS S3</li><li>CloudFront</li><li>Lambda</li><li>DynamoDB</li><li>Rekognition</li><li>JavaScript</li></ul>
+        </div>
+        <a class="lien-code" href="https://github.com/harounambaye/jaay" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Voir le code
+        </a>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Détection de fraude bancaire</h3>
+          <p class="contexte">Machine learning</p>
+        </div>
+        <div>
+          <p class="desc">Modèle qui repère les transactions frauduleuses parmi 284&nbsp;807 paiements par carte. Comparaison de 5 modèles et de 4 méthodes de rééquilibrage&nbsp;; le modèle retenu détecte 68 fraudes sur 95 dans le jeu de test (PR-AUC 0,811).</p>
+          <ul class="techs"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li><li>SMOTE</li></ul>
+        </div>
+        <a class="lien-code" href="https://github.com/Damstat/detection-fraude-projet4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Voir le code
+        </a>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Assistant RAG sur le Code du travail</h3>
+          <p class="contexte">LLM et recherche documentaire</p>
+        </div>
+        <div>
+          <p class="desc">Un assistant qui répond en français aux questions sur le nouveau Code du travail sénégalais (462 articles), en citant les articles utilisés, puis évalue la fidélité de ses réponses.</p>
+          <ul class="techs"><li>Python</li><li>Embeddings e5</li><li>ChromaDB</li><li>Llama 3.3</li><li>RAG</li></ul>
+        </div>
+        <a class="lien-code" href="https://github.com/Atou-D10/p1ia_groupe3_llm-projet" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Voir le code
+        </a>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Sama Kër</h3>
+          <p class="contexte">Agent IA pour une agence immobilière</p>
+        </div>
+        <div>
+          <p class="desc">Un agent qui traite les e-mails de l'agence et consulte le catalogue des biens grâce à un serveur MCP. Sur 15 e-mails de test, le taux de réussite est passé de 53 % à 93 %.</p>
+          <ul class="techs"><li>Python</li><li>MCP</li><li>LangGraph</li><li>SQLite</li></ul>
+        </div>
+        <p class="sans-lien">Code privé</p>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Assistant vocal Woyofal</h3>
+          <p class="contexte">En wolof et en français</p>
+        </div>
+        <div>
+          <p class="desc">Un client pose sa question à voix haute, en français mêlé de wolof&nbsp;: «&nbsp;sama compteur dafa bip, qu'est-ce que je fais&nbsp;?&nbsp;». L'assistant retrouve la bonne réponse parmi les 30 questions de la FAQ Woyofal et la lit&nbsp;; quand il n'est pas sûr, il le dit.</p>
+          <ul class="techs"><li>faster-whisper</li><li>Embeddings + BM25</li><li>Edge TTS</li><li>Gradio</li><li>pytest</li></ul>
+        </div>
+        <a class="lien-code" href="https://github.com/harounambaye/assistant-vocal-faq" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Voir le code
+        </a>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Ateliers data sur des capteurs IoT</h3>
+          <p class="contexte">Analyse de données</p>
+        </div>
+        <div>
+          <p class="desc">Une série d'ateliers sur les mesures de capteurs connectés&nbsp;: calcul, nettoyage, graphiques, modèle de prédiction et réseau de neurones pour la consommation d'énergie.</p>
+          <ul class="liens-depots"><li><a href="https://github.com/fatoufall737/atelier-numpy-iot" target="_blank" rel="noopener">NumPy</a></li><li><a href="https://github.com/fatoufall737/atelier-pandas-iot" target="_blank" rel="noopener">pandas</a></li><li><a href="https://github.com/fatoufall737/atelier_matplotlib_iot.ipynb" target="_blank" rel="noopener">Matplotlib</a></li><li><a href="https://github.com/fatoufall737/atelier-seaborn-iot" target="_blank" rel="noopener">Seaborn</a></li><li><a href="https://github.com/fatoufall737/atelier-scikit-learn-iot" target="_blank" rel="noopener">scikit-learn</a></li><li><a href="https://github.com/fatoufall737/atelier-tensorflow-iot" target="_blank" rel="noopener">TensorFlow</a></li></ul>
+        </div>
+        <p class="sans-lien">Un dépôt par atelier</p>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Préparation de données</h3>
+          <p class="contexte">Avant l'apprentissage automatique</p>
+        </div>
+        <div>
+          <p class="desc">Nettoyer et préparer trois types de données&nbsp;: un tableau de mesures d'un bâtiment intelligent, des avis clients en texte (TF-IDF) et des images (redimensionnement, niveaux de gris, luminosité) avec un outil en ligne de commande.</p>
+          <ul class="liens-depots"><li><a href="https://github.com/fatoufall737/atelier_prepa_donnees_tab" target="_blank" rel="noopener">Données tabulaires</a></li><li><a href="https://github.com/fatoufall737/atelier_prepa_donnees_textuelles" target="_blank" rel="noopener">Données textuelles</a></li><li><a href="https://github.com/fatoufall737/atelier_prepa_donnees_images" target="_blank" rel="noopener">Images</a></li></ul>
+        </div>
+        <p class="sans-lien">Un dépôt par atelier</p>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Atelier Linux pour l'IA</h3>
+          <p class="contexte">Environnement de travail</p>
+        </div>
+        <div>
+          <p class="desc">Organisation d'un projet d'IA sous Linux&nbsp;: arborescence, scripts Bash d'installation et de sauvegarde, scripts Python de prétraitement et d'entraînement, journaux et rapport complet.</p>
+          <ul class="techs"><li>Linux</li><li>Bash</li><li>Python</li></ul>
+        </div>
+        <a class="lien-code" href="https://github.com/fatoufall737/Atelier-Linux-IA" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Voir le code
+        </a>
+      </li>
+      <li class="projet">
+        <div>
+          <h3>Travaux pratiques de deep learning</h3>
+          <p class="contexte">En cours</p>
+        </div>
+        <div>
+          <p class="desc">Une série de 12 travaux pratiques en notebooks&nbsp;: perceptron, descente de gradient, préparation des données. Chaque exercice est validé par des tests.</p>
+          <ul class="techs"><li>Python</li><li>NumPy</li><li>PyTorch</li><li>scikit-learn</li></ul>
+        </div>
+        <a class="lien-code" href="https://github.com/fatoufall737/tp-deep-learning" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          Voir le code
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="titre-section">
+      <h2>Compétences</h2>
+      <p>Ce que j'utilise dans mes projets.</p>
+    </div>
+    <div class="competences">
+      <div><h3>Web</h3><ul><li>HTML et CSS</li><li>JavaScript</li><li>Applications web</li><li>Intégration d'API</li></ul></div>
+      <div><h3>Back-end</h3><ul><li>Python et FastAPI</li><li>API REST, JWT</li><li>PostgreSQL, MySQL</li><li>SQLAlchemy, SQLite</li></ul></div>
+      <div><h3>Cloud AWS</h3><ul><li>S3 et CloudFront</li><li>Lambda et DynamoDB</li><li>IAM, CloudFormation</li><li>Rekognition</li></ul></div>
+      <div><h3>Outils</h3><ul><li>Git et GitHub</li><li>Docker, pytest</li><li>VS Code, Jupyter</li><li>Data science, PyTorch</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours" class="clair">
+  <div class="wrap">
+    <div class="titre-section">
+      <h2>Parcours</h2>
+      <p>Du plus récent au plus ancien.</p>
+    </div>
+    <ul class="parcours">
+      <li><b>Formation Intelligence Artificielle, programme Cloud &amp; IA</b><span>Sonatel Academy, Orange Digital Center, Dakar</span></li>
+      <li><b>Formation en data science (6 mois)</b><span>GoMyCode</span></li>
+      <li><b>BTS en génie informatique</b><span>UNIVERSAT, Dakar</span></li>
+      <li><b>Licence en développement d'applications web et mobile</b><span>Université Cheikh Hamidou Kane du Sénégal</span></li>
+      <li><b>Baccalauréat série L2</b><span>Lycée de Keur Massar</span></li>
+    </ul>
+    <p class="langues"><b>Langues&nbsp;:</b> wolof (langue maternelle), français (courant), anglais (notions). <b>En dehors du code&nbsp;:</b> sport et voyages.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Travaillons ensemble</h2>
+    <p>Vous cherchez une développeuse web pour un stage, une alternance ou un premier poste&nbsp;? Écrivez-moi.</p>
+    <a class="mail" href="mailto:falltoufa109@gmail.com">falltoufa109@gmail.com</a>
+    <div class="reseaux">
+      <a href="https://www.linkedin.com/in/fatou-fall-b60616310" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/fatoufall737" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a href="CV_Fatou_Fall.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Mon CV
+      </a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Fatou Fall, Dakar. Site hébergé sur GitHub Pages.</div></footer>
+
+</body>
+</html>
